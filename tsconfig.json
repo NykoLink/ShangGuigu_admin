@@ -1,0 +1,19 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ],
+  "compilerOptions": {
+	// "noImplicitAny": false,
+    // "allowJs": true,
+
+	/* paths */
+    // "baseUrl": "./",  // As of TypeScript 4.1, baseUrl is no longer required to be set when using paths.
+    "paths": {
+      "@/*": ["./src/*"]  // 这里需要配置
+    },
+    "baseUrl": "./"
+}
+
+}
