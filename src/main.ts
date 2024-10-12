@@ -1,7 +1,8 @@
+import App from './App.vue'
 import { createApp } from 'vue'
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
-import App from './App.vue'
+import router from './router'
 
 //配置element-plus国际化
 //@ts-ignore
@@ -13,6 +14,7 @@ const app = createApp(App)
 
 // 挂载在整个app的实例对象
 app.use(ElementPlus)
+app.use(router)
 //注册全局组件Svg
 app.use(allGloadlComponent)
 //引入模板的全局样式

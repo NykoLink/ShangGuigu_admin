@@ -1,6 +1,6 @@
 <template>
 <div>
-    <h1>测试axios二次封装</h1>
+    <RouterView></RouterView>
 </div>
 </template>
 
