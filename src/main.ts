@@ -8,9 +8,17 @@ import App from './App.vue'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 //svg插件需要配置的文件
 import 'virtual:svg-icons-register'
+import allGloadlComponent from './components'
 const app = createApp(App)
+
 // 挂载在整个app的实例对象
 app.use(ElementPlus)
+//注册全局组件Svg
+app.use(allGloadlComponent)
+//引入模板的全局样式
+import '@/styles/index.scss'
+
+
 
 app.mount('#app')
 
