@@ -1,6 +1,7 @@
 export const constantRouter = [
     {
         path:'/login',
+        // 懒加载
         component:()=>import('@/views/login/index.vue'),
         name:'login'
     },
