@@ -3,7 +3,7 @@ import { createApp } from 'vue'
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 import router from './router'
-
+import pinia from './store'
 //配置element-plus国际化
 //@ts-ignore
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
@@ -15,6 +15,7 @@ const app = createApp(App)
 // 挂载在整个app的实例对象
 app.use(ElementPlus)
 app.use(router)
+app.use(pinia)
 //注册全局组件Svg
 app.use(allGloadlComponent)
 //引入模板的全局样式
