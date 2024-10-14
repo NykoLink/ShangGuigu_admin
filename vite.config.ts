@@ -5,6 +5,8 @@ import path from 'path'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 // https://vitejs.dev/config/
 import { viteMockServe }  from 'vite-plugin-mock'
+import VueSetupExtend from 'vite-plugin-vue-setup-extend'
+
 export default defineConfig(({command})=>{
   return{
     plugins: [vue(),
@@ -17,6 +19,7 @@ export default defineConfig(({command})=>{
       viteMockServe({
         enable: command === 'serve',
       }),
+      VueSetupExtend()
     ],
     resolve:{
       alias:{
@@ -33,4 +36,4 @@ export default defineConfig(({command})=>{
     },
   }
 })
- 
+
