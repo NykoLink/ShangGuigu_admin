@@ -5,14 +5,19 @@
             <!-- 展示菜单 -->
             <el-scrollbar class="scrllbar">
                 <!-- 滚动组件 -->
-                <el-menu background-color="#001529">
+                <el-menu 
+                background-color="#001529" 
+                text-color="white" 
+                active-text-color="#409eff"
+                :default-active="$router.path"
+                >
                     <Menu :menuList="userStore.MenuRouter"></Menu>
                 </el-menu>
             </el-scrollbar>
         </div>
-        <div class="layout_tabbar">456</div>
+        <div class="layout_tabbar"><TabBar></TabBar></div>
         <div class="layout_main">
-            <p style="height: 700px; background:red">我是一个段落</p>
+            <Main></Main>
         </div>
     </div>
 </template>
@@ -20,17 +25,19 @@
 <script setup lang="ts">
 import Logo from './login/Logo.vue'
 import Menu from './menu/index.vue'
-
+import Main from './main/index.vue'
+import { useRoute } from 'vue-router';
+import TabBar from './tabbar/index.vue'
 // 获取用户相关的小仓库
 import useUserStore from '../store/modules/user';
 let userStore= useUserStore();
+let $router=useRoute()
 </script>
 
 <style scoped lang="scss">
     .layout_container{
         width: 100%;
         height: 100vh;
-        background: red;
         .layout_slider{
             // 左侧内容
             width: $base-menu-width;
@@ -49,7 +56,6 @@ let userStore= useUserStore();
         .layout_tabbar{
             width: calc(100% - $base-menu-width);
             height: $base-tabbar-height;
-            background: skyblue;
             position: fixed;
             top: 0;
             left:$base-menu-width;

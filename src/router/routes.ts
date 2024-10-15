@@ -1,3 +1,5 @@
+
+
 export const constantRouter = [
     {
         path:'/login',
@@ -6,39 +8,29 @@ export const constantRouter = [
         name:'login',
         meta: { 
             title:'登录',
-            hideden:true //标题在菜单中是否隐藏
+            hideden:true, //标题在菜单中是否隐藏
+            icon:'Promotion'
          }
     },
     {
         path:'/',
         component:()=>import('@/layout/index.vue'),
         name:'layout',
+        redirect:'/home',
         children:[
             {
                 path:'/home',
                 component:()=>import('@/views/home/index.vue'),
                 meta: { 
-                    title:'首页'
+                    title:'首页',
+                    icon: 'HomeFilled',
                  }
             },
-            {
-                path:'ceshi',
-                component:()=>import('@/views/home/index.vue'),
-                meta: { 
-                    title:'测试'
-                 }
-            },
-            {
-                path:'shiyan',
-                component:()=>import('@/views/home/index.vue'),
-                meta: { 
-                    title:'实验'
-                 }
-            }
         ],
         meta: { 
             title:'layout',
-            hideden:false
+            hideden:false,
+            icon: 'HomeFilled'
          }
     },
     {
@@ -47,7 +39,8 @@ export const constantRouter = [
         name:'404',
         meta: { 
             title:'404',
-            hideden:true
+            hideden:true,
+            icon:'HelpFilled'
          }
     },
     {
@@ -56,7 +49,107 @@ export const constantRouter = [
         name:'Any',
         meta: { 
             title:'任意路由',
-            hideden:true
+            hideden:true,
+            icon:'DeleteFilled'
          }
+    },
+    {
+        path:'/screen',
+        component:()=>import('@/views/screen/index.vue'),
+        name:'Srceen',
+        meta:{
+            title:'数据大屏',
+            hideden:false,
+            icon:'Platform'
+        }
+    },
+    {
+        path:'/acl',
+        component:()=>import('@/layout/index.vue'),
+        meta:{
+            title:'权限管理',
+            hideden:false,
+            icon:'Lock'
+        },
+        children:[
+            {
+                path:'/acl/user',
+                component:()=>import('@/views/acl/user/index.vue'),
+                name:'Acl',
+                meta:{
+                    title:'用户管理',
+                    icon:'User',
+                    hideden:false
+                }
+            },
+            {
+                path:'/acl/role',
+                component:()=>import('@/views/acl/role/index.vue'),
+                name:'role',
+                meta:{
+                    title:'角色管理',
+                    icon:'Avatar',
+                    hideden:false
+                }
+            },
+            {
+                path:'/acl/permission',
+                component:()=>import('@/views/acl/permission/index.vue'),
+                name:'Permission',
+                meta:{
+                    title:'菜单管理',
+                    icon:'Monitor',
+                    hideden:false
+                }
+            }
+        ]
+    },
+    {
+        path:'/product',
+        component:()=>import('@/layout/index.vue'),
+        name:'Product',
+        meta:{
+            title:"商品管理",
+            icon:'Goods',
+            hideden:false
+        },
+        children:[
+            {
+                path:'/prodect/trademark',
+                name:'Trademark',
+                component:()=>import('@/views/product/trademark/index.vue'),
+                meta:{
+                    title:'品牌管理',
+                    icon:'ShoppingCartFull'
+                }
+            },
+            {
+                path:'/prodect/attr',
+                name:'attr',
+                component:()=>import('@/views/product/attr/index.vue'),
+                meta:{
+                    title:'属性管理',
+                    icon:'ChromeFilled'
+                }
+            },
+            {
+                path:'/prodect/spu',
+                name:'Spu',
+                component:()=>import('@/views/product/spu/index.vue'),
+                meta:{
+                    title:'SPU管理',
+                    icon:'Calendar'
+                }
+            },
+            {
+                path:'/prodect/sku',
+                name:'Sku',
+                component:()=>import('@/views/product/sku/index.vue'),
+                meta:{
+                    title:'SKU管理',
+                    icon:'Orange'
+                }
+            },
+        ]
     }
 ]
