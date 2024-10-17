@@ -28,9 +28,9 @@ export const constantRouter = [
             },
         ],
         meta: { 
-            title:'layout',
+            title:'',
             hideden:false,
-            icon: 'HomeFilled'
+            icon: ''
          }
     },
     {
@@ -66,6 +66,8 @@ export const constantRouter = [
     {
         path:'/acl',
         component:()=>import('@/layout/index.vue'),
+        name:'Acl',
+        redirect: '/acl/user',
         meta:{
             title:'权限管理',
             hideden:false,
@@ -75,7 +77,7 @@ export const constantRouter = [
             {
                 path:'/acl/user',
                 component:()=>import('@/views/acl/user/index.vue'),
-                name:'Acl',
+                name:'user',
                 meta:{
                     title:'用户管理',
                     icon:'User',
@@ -108,6 +110,7 @@ export const constantRouter = [
         path:'/product',
         component:()=>import('@/layout/index.vue'),
         name:'Product',
+        redirect: '/prodect/trademark',
         meta:{
             title:"商品管理",
             icon:'Goods',

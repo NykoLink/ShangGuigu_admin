@@ -40,9 +40,7 @@
  defineProps(['menuList'])
  let $router=useRouter()
 
- const goRouter=(vc:any)=>{
-    console.log(vc.index);
-    
+ const goRouter=(vc:any)=>{    
     $router.push(vc.index)
  }
 </script>

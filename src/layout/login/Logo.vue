@@ -17,7 +17,7 @@
         display: flex;
         align-items: center;
         font-size: $base-menu-title-fontsize;
-        padding: 20px;
+        padding: 10px;
 
         img{
             width: 40px;
