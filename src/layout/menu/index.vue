@@ -14,7 +14,7 @@
                 <!-- 有子路由但只有一个 -->
                <template v-if="item.children&&item.children.length==1">
                     <el-menu-item @click="goRouter" v-if="!item.children[0].meta.hideden"  :index="item.children[0].path">
-                        <el-icon style="color: white;">
+                        <el-icon>
                                 <component :is="item.meta.icon"></component>
                         </el-icon>
                         <template #title>

@@ -30,7 +30,7 @@ import {User,Lock} from '@element-plus/icons-vue'
 import {ElNotification} from 'element-plus'
 import useUserStore from '@/store/modules/user'
 import {reactive, ref} from 'vue'
-import {useRouter} from 'vue-router'
+import {useRouter,useRoute} from 'vue-router'
 import {getTime} from '@/utils/time'
 
 
@@ -56,10 +56,12 @@ import {getTime} from '@/utils/time'
         }
     }
 
+    let $route = useRoute()
+
     // 表表单校验
     const rules =reactive({
         username:[
-            {Required:true, min: 6, max: 10, message: '长度大于6小于等于10', trigger: 'blur' },
+            {Required:true, min: 5, max: 10, message: '长度大于6小于等于10', trigger: 'blur' },
             // {trigger:'change',validator:validateUserName}
         ],
         password:[
@@ -87,7 +89,10 @@ import {getTime} from '@/utils/time'
         try{
              await  userStore.userLogin(loginForm)
              // 编程式导航
-            $router.push('/')
+             // 判断登录的手，路由是否有query参数，如果有就往query参数跳，没有默认首页
+            let redirect = $route.query.redirect
+            $router.push({path:redirect || '/'})
+
             ElNotification({ //通知组件
                 type:'success',
                 message:'登录成功',

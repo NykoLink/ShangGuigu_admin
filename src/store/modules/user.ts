@@ -1,7 +1,7 @@
 // 创建用户相关的小仓库
 import {defineStore} from 'pinia'
 // 引入登录接口
-import { reqLogin } from '../../api/user/index';
+import { reqLogin, reqUserInfo } from '../../api/user/index';
 //引入ts数据类型
 import type{loginFormData,loginResponseData} from '../../api/user/type'
 import {UserState} from './types/types'
@@ -9,13 +9,15 @@ import {UserState} from './types/types'
 import { constantRouter } from '../../router/routes';
 
 //引入操作本地存储的工具文件
-import {SET_TOKEN,GET_TOKEN} from '../../utils/token'
+import {SET_TOKEN,GET_TOKEN,OUT_TOKEN} from '../../utils/token'
 // 创建小仓库
 let useUserStore= defineStore('User',{
     state: ():UserState=>{
         return {
             token:GET_TOKEN(), //用户的唯一标识token
-            MenuRouter:constantRouter
+            MenuRouter:constantRouter,
+            username:'',
+            avatar:''
         }
     },
 
@@ -34,6 +36,25 @@ let useUserStore= defineStore('User',{
                 return Promise.reject(new Error(result.data.message))
             }
             
+        },
+        // 获取用户信息的方法
+        async userInfo(){
+            //获取用户信息进行存储仓库当中【用户头像，名字】
+            let result = await  reqUserInfo()
+            
+            if(result.code == 200){
+                 this.username=result.data.checkUser.username;
+                 this.avatar=result.data.checkUser.avatar;
+                 return 'ok'
+            }else{
+                return Promise.reject('获取信息失败')
+            }
+            
+        },
+         logoOut(){
+            this.username=''
+            this.avatar=''
+            OUT_TOKEN()
         }
     },
     getters: {

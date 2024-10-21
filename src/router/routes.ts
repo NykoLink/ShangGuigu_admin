@@ -23,14 +23,14 @@ export const constantRouter = [
                 component:()=>import('@/views/home/index.vue'),
                 meta: { 
                     title:'首页',
-                    icon: 'HomeFilled',
+                    icon: 'HomeFilled'
                  }
             },
         ],
         meta: { 
             title:'',
             hideden:false,
-            icon: ''
+            icon: 'HomeFilled'
          }
     },
     {

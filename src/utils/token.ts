@@ -6,3 +6,7 @@ export const GET_TOKEN=()=>{
     return localStorage.getItem('TOKEN')
     
 }
+// 删除本地存储的方法
+export const OUT_TOKEN=()=>{
+    return localStorage.removeItem('TOKEN')
+}

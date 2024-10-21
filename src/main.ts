@@ -10,6 +10,8 @@ import zhCn from 'element-plus/es/locale/lang/zh-cn'
 //svg插件需要配置的文件
 import 'virtual:svg-icons-register'
 import allGloadlComponent from './components'
+import '../node_modules/nprogress/nprogress.css'
+import  './permission'
 const app = createApp(App)
 
 // 挂载在整个app的实例对象
