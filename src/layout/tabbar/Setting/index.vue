@@ -52,8 +52,8 @@
     }
 
     // 退出登录按钮
-    let logout=()=>{
-        useStore.logoOut()
+    let logout=async() =>{
+         await useStore.logoOut()
         $router.push({path:'/login',query:{redirect:$route.path}})
     }   
 </script>

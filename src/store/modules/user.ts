@@ -1,12 +1,13 @@
 // 创建用户相关的小仓库
 import {defineStore} from 'pinia'
 // 引入登录接口
-import { reqLogin, reqUserInfo } from '../../api/user/index';
+import { reqLogin, reqUserInfo,reqLogout } from '../../api/user/index';
 //引入ts数据类型
-import type{loginFormData,loginResponseData} from '../../api/user/type'
 import {UserState} from './types/types'
 // 引入menu路由
 import { constantRouter } from '../../router/routes';
+import {userinFoRespon,loginFormDate,loginResponeseDate} from '../../api/user/type'
+
 
 //引入操作本地存储的工具文件
 import {SET_TOKEN,GET_TOKEN,OUT_TOKEN} from '../../utils/token'
@@ -23,38 +24,51 @@ let useUserStore= defineStore('User',{
 
      // 异步|逻辑的地方
     actions: {
-       async userLogin(data:loginFormData){
-            const result:loginResponseData= await reqLogin(data)
+       async userLogin(data:loginFormDate){
+            const result:any= await reqLogin(data)
             // 请求成功：成功200 -》token
             // 请求失败：失败201 ->登录失败错误信息
+            
+
             if(result.code==200){
                 //登录成功
-                this.token=result.data.token
-                SET_TOKEN((result.data.token as string))
+                this.token=result.data as string
+                SET_TOKEN((result.data as string))
+                
+                
                 return 'ok'
             }else{
-                return Promise.reject(new Error(result.data.message))
+                return Promise.reject(new Error(result.data))
             }
             
         },
         // 获取用户信息的方法
         async userInfo(){
             //获取用户信息进行存储仓库当中【用户头像，名字】
-            let result = await  reqUserInfo()
-            
+            const result:userinFoRespon = await  reqUserInfo()
             if(result.code == 200){
-                 this.username=result.data.checkUser.username;
-                 this.avatar=result.data.checkUser.avatar;
+                 this.username=result.data.name;
+                 this.avatar=result.data.avatar;
                  return 'ok'
             }else{
-                return Promise.reject('获取信息失败')
+                return Promise.reject(new Error(result.message))
             }
             
         },
-         logoOut(){
-            this.username=''
-            this.avatar=''
-            OUT_TOKEN()
+         async logoOut(){
+            const result: any = await reqLogout()
+            
+            if (result.code == 200) {
+                //目前没有mock接口:退出登录接口(通知服务器本地用户唯一标识失效)
+                this.token = ''
+                this.username = ''
+                this.avatar = ''
+                console.log(this.token,"logoOut执行了");
+                OUT_TOKEN()
+                return 'ok'
+              } else {
+                return Promise.reject(new Error(result.message))
+              }
         }
     },
     getters: {

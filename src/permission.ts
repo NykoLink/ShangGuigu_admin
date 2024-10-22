@@ -19,17 +19,19 @@ router.beforeEach(async(to,from,next)=>{
 
     let token = useStore.token
     let username = useStore.username
+
     if (token) {
         //登录成功,访问login,不能访问,指向首页
-        
-          
           if(to.path=='/login'){ 
             next({path:'/'})
           }else{
             //登录成功访问其余六个路由(登录排除)
             //有用户信息
+           
+    
             if(username){
               next()
+              console.log(token);
             }else{
               // 如果没有用户信息，在守卫这里发请求获取到用户信息
              try{
@@ -40,7 +42,7 @@ router.beforeEach(async(to,from,next)=>{
               // 用户手动修改了用户信息
               // 退出登录
 
-              useStore.logoOut()
+              await useStore.logoOut()
               next({path:'/login',query:{redirect: to.path}})
              }
             }
