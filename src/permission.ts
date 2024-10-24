@@ -31,7 +31,6 @@ router.beforeEach(async(to,from,next)=>{
     
             if(username){
               next()
-              console.log(token);
             }else{
               // 如果没有用户信息，在守卫这里发请求获取到用户信息
              try{

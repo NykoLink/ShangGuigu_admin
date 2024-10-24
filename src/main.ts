@@ -15,7 +15,9 @@ import  './permission'
 const app = createApp(App)
 
 // 挂载在整个app的实例对象
-app.use(ElementPlus)
+app.use(ElementPlus, {
+    locale: zhCn, //element-plus国际化配置
+  })
 app.use(router)
 app.use(pinia)
 //注册全局组件Svg

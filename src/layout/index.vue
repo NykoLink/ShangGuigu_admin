@@ -78,7 +78,6 @@ let Layout=userLayoutSettingStore()
             position: absolute;
             height: calc(100vh - $base-tabbar-height);
             width: calc(100% - $base-menu-width);
-            background: pink;
             top:$base-tabbar-height;
             left:$base-menu-width;
             padding: 20px;

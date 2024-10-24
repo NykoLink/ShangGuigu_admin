@@ -6,7 +6,7 @@ import { reqLogin, reqUserInfo,reqLogout } from '../../api/user/index';
 import {UserState} from './types/types'
 // 引入menu路由
 import { constantRouter } from '../../router/routes';
-import {userinFoRespon,loginFormDate,loginResponeseDate} from '../../api/user/type'
+import {userinFoRespon,loginFormDate} from '../../api/user/type'
 
 
 //引入操作本地存储的工具文件

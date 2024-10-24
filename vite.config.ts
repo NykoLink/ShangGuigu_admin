@@ -23,8 +23,8 @@ export default defineConfig(({command,mode})=>{
       VueSetupExtend()
     ],
     resolve:{
-      alias:{
-        "@":path.resolve("./src")
+      alias: {
+        "@": path.resolve("./src") // 相对路径别名配置，使用 @ 代替 src
       }
     },
     css: {
