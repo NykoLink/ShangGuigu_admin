@@ -37,7 +37,7 @@ import {getTime} from '@/utils/time'
 // 收集账号与密码数据
     let  loginForm=reactive({
         username:'admin',
-        password:'654321'
+        password:'111111'
     })
 
     // 自定义校验规则
@@ -61,11 +61,11 @@ import {getTime} from '@/utils/time'
     // 表表单校验
     const rules =reactive({
         username:[
-            {Required:true, min: 5, max: 10, message: '长度大于6小于等于10', trigger: 'blur' },
+            {required:true, min: 5, max: 10, message: '长度大于6小于等于10', trigger: 'blur' },
             // {trigger:'change',validator:validateUserName}
         ],
         password:[
-            {Required:true, min: 6, max: 16, message: '长度大于6小于等于16', trigger: 'blur'}
+            {required:true, min: 6, max: 16, message: '长度大于6小于等于16', trigger: 'blur'}
             // {trigger:'change',validator:validatorPassword}
         ]       
     })

@@ -17,8 +17,8 @@ let useUserStore= defineStore('User',{
         return {
             token:GET_TOKEN(), //用户的唯一标识token
             MenuRouter:constantRouter,
-            username:'',
-            avatar:''
+                username:'',
+                avatar:''
         }
     },
 
@@ -28,14 +28,10 @@ let useUserStore= defineStore('User',{
             const result:any= await reqLogin(data)
             // 请求成功：成功200 -》token
             // 请求失败：失败201 ->登录失败错误信息
-            
-
             if(result.code==200){
                 //登录成功
                 this.token=result.data as string
                 SET_TOKEN((result.data as string))
-                
-                
                 return 'ok'
             }else{
                 return Promise.reject(new Error(result.data))

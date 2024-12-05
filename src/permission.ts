@@ -27,8 +27,6 @@ router.beforeEach(async(to,from,next)=>{
           }else{
             //登录成功访问其余六个路由(登录排除)
             //有用户信息
-           
-    
             if(username){
               next()
             }else{
@@ -46,8 +44,6 @@ router.beforeEach(async(to,from,next)=>{
              }
             }
           }
-
-
     }else{
         // 用户未登录判断
         if (to.path == '/login') {

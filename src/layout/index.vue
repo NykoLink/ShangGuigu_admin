@@ -16,7 +16,9 @@
                 </el-menu>
             </el-scrollbar>
         </div>
-        <div class="layout_tabbar" :class="{fold:Layout.fold?true:false}"><TabBar></TabBar></div>
+        <div class="layout_tabbar" :class="{fold:Layout.fold?true:false}">
+            <TabBar></TabBar>
+        </div>
         <div class="layout_main" :class="{fold:Layout.fold?true:false}">
             <Main></Main>
         </div>
@@ -27,6 +29,7 @@
 import Logo from './login/Logo.vue'
 import Menu from './menu/index.vue'
 import Main from './main/index.vue'
+
 import { useRoute } from 'vue-router';
 import TabBar from './tabbar/index.vue'
 import userLayoutSettingStore from '../store/modules/setting';

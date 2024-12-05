@@ -36,7 +36,7 @@ export default defineConfig(({command,mode})=>{
       },
     },
     server:{
-      // 代理跨域
+      // 代理跨域VITE_SERVE
         proxy:{
           [env.VITE_APP_BASE_API]: {
             //获取数据的服务器地址设置

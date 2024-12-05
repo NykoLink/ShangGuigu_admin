@@ -6,7 +6,7 @@
             :src="useStore.avatar" 
             style="margin: 0 7px; width: 33px; height: 33px; border-radius: 50%;" >
     
-            <el-dropdown style="cursor: pointer;">
+        <el-dropdown style="cursor: pointer;">
         <span class="el-dropdown-link">
             <span>{{ useStore.username }}</span>
         <el-icon class="el-icon--right">
@@ -18,7 +18,7 @@
                 <el-dropdown-item @click="logout">退出登录</el-dropdown-item>
             </el-dropdown-menu>
         </template>
-    </el-dropdown>
+        </el-dropdown>
 </template>
 
 <script setup lang="ts" name="Setting">
