@@ -15,11 +15,13 @@ export interface TradeMark{
 export type Records = TradeMark[]
 
 export interface TradeMarkResposeData extends TradeMark{
-    data:{
-        routes: string[]
-    buttons: string[]
-    roles: string[]
-    name: string
-    avatar: string
-    }
+    code: number
+    data: {
+        records: Records
+        total: number
+        size: number
+        current: number
+        searchCount: boolean
+        pages: number
+      }
 }

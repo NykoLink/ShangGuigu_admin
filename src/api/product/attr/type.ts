@@ -14,10 +14,12 @@ export interface CategoryResponseData extends ResponseData{
     data:CrateGoryObj[]
 }
 
+// 属性值字段
 export interface AttrValue{
     id?:number,
-    valueName:string|number,
-    attrId:number
+    valueName?:string|number,
+    attrId?:number,
+    flag?:boolean
 }
 
 export type AttrValueList = AttrValue[]

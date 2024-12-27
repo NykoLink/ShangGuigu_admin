@@ -1,5 +1,5 @@
 import {defineStore} from 'pinia'
-import { reqC1,reqC2, reqC3 } from '../../api/product/attr'
+import { reqC1,reqC2, reqC3 } from '@/api/product/attr'
 import { CategoryStore } from './types/types'
 const useCategoryStore = defineStore('Category',{
     state:():CategoryStore=> {
@@ -31,6 +31,9 @@ const useCategoryStore = defineStore('Category',{
                     this.C3Arr = reslut.data
                 }
             }
+    },
+    getters: {
+        
     }
 
 })

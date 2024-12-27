@@ -73,10 +73,10 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue';
 import { reqHasTrademark, reqAddOeUpdateTrademark, reqDeleteTrademack } from '@/api/product/trademark';
-import { ResponseData, TradeMarkResposeData } from '@api/user/type'
+import type { Records, ResponseData, TradeMarkResposeData } from '@/api/product/trademark/type';
 import type { UploadProps } from 'element-plus'
 import { ElMessage } from 'element-plus'
-import { TradeMark } from '../../../api/product/trademark/type';
+import { TradeMark } from '@/api/product/trademark/type';
 
 // 当前页码
 let pageNo = ref<number>(1);
@@ -85,7 +85,7 @@ let pageSize = ref<number>(3)
 // 存储已有品牌的总数
 let total = ref<number>(0)
 // 存储已有品牌的数据
-let trademarkArr = ref<ResponseData>([])
+let trademarkArr = ref<Records>([])
 //获取已有品牌的接口封装未一个函数：在任何去情况下获取数据，调用此函数即可
 let trademarckParams: any = reactive({
     tmName: '',
