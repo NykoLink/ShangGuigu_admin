@@ -1,7 +1,7 @@
 <template>
     <el-card class="card-box">
         <!-- 卡片顶部添加品牌按钮 -->
-        <el-button type="primary" @click="addTrademark">+添加品牌</el-button>
+        <el-button type="primary" @click="addTrademark" v-has="`btn.Trademark.add`">+添加品牌</el-button>
         <!-- 表格组件，用于展示已有的平台数据 -->
         <el-table style="margin: 10px 0;" border :data="trademarkArr">
             <el-table-column align="center" width="80px" type="index" label="序号">

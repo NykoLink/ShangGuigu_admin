@@ -80,7 +80,7 @@ let AttrArr = ref<Attr[]>([])
 let scene = ref<number>(0)
 let inputArr = ref<any>([])
 let toLook = (row: AttrValue, $index: number) => {
-    if (row.valueName.trim() == '') {
+    if (row.valueName == '') {
         attrParams.attrValueList.splice($index, 1)
         ElMessage({
             type: 'error',
@@ -88,7 +88,7 @@ let toLook = (row: AttrValue, $index: number) => {
         })
         return;
     }
-    let repeat = attrParams.attrValueList.find((itme) => {
+    let repeat = attrParams.attrValueList.find((itme: any) => {
         if (itme != row) {
             return itme.valueName == row.valueName
         }
@@ -158,7 +158,7 @@ const getArrt = async () => {
 }
 
 // 收集新增的属性的数据
-let attrParams = reactive<Attr>({
+let attrParams = reactive<any>({
     attrName: '',
     attrValueList: [],
     categoryId: '', // 三级分类的ID
