@@ -115,10 +115,6 @@ const addTrademark = () => {
 //修改已有品牌的
 let updateTrmark = (row: TradeMark) => {
     dialogFormVisible.value = !dialogFormVisible.value
-    // 展示已有品牌的数据
-    // trademarckParams.tmName = row.tmName
-    // trademarckParams.logoUrl = row.logoUrl
-    // trademarckParams.id = row.id
     formRef.value?.clearValidate('tmName')
     formRef.value?.clearValidate('logoUrl')
 
