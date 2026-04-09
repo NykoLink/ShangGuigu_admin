@@ -1,14 +1,14 @@
-import {createRouter,createWebHashHistory} from 'vue-router'
-import {constantRouter} from './routes'
+import { createRouter, createWebHashHistory } from 'vue-router'
+import { constantRouter } from './routes'
 
-const router=createRouter({
-    history:createWebHashHistory(),
-    routes:constantRouter,
+const router = createRouter({
+    history: createWebHashHistory(),
+    routes: constantRouter,
     //滚动行为
-    scrollBehavior (){
-        return{
-            left:0,
-            top:0
+    scrollBehavior() {
+        return {
+            left: 0,
+            top: 0
         }
     }
 })

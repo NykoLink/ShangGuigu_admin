@@ -1,0 +1,1 @@
+import{k as n,e as a,o as r,c,h as s,_}from"./index-BTKNrRGX.js";const u="/ShangGuigu_admin/assets/404-BCxKwoK6.png",i={class:"Four"},p=n({__name:"index",setup(d){const e=a(),t=()=>{e.push("/")};return(m,o)=>(r(),c("div",i,[o[0]||(o[0]=s("img",{src:u,alt:""},null,-1)),s("button",{onClick:t},"回到首页")]))}}),x=_(p,[["__scopeId","data-v-15262bdb"]]);export{x as default};
